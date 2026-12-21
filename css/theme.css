@@ -1,0 +1,143 @@
+/* ==========================================================================
+   THEME.CSS — SISTEMA DE TEMAS INTERCAMBIABLES (INTEF / LIGHT / DARK)
+   Define tokens de color, tipografía, sombras y radios para el panel lateral.
+   ========================================================================== */
+
+:root,
+[data-theme="intef"] {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Encabezado corporativo */
+  --header-bg: linear-gradient(135deg, #0C2340 0%, #163259 100%);
+  --header-text: #FFFFFF;
+  --header-subtext: rgba(255, 255, 255, 0.78);
+  --header-btn-bg: rgba(255, 255, 255, 0.12);
+  --header-btn-hover: rgba(255, 255, 255, 0.22);
+
+  /* Superficies y bordes */
+  --bg-app: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-row-hover: #F8FAFC;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* Textos */
+  --text-primary: #0C2340;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  /* Acento corporativo */
+  --accent: #F3AB10;
+  --accent-hover: #DDA00C;
+  --accent-text: #0C2340;
+  --accent-soft: rgba(243, 171, 16, 0.16);
+
+  /* Estados semánticos */
+  --info-bg: #FEF3C7;
+  --info-text: #92400E;
+  --info-border: #FDE68A;
+
+  --badge-id-bg: #E0E7FF;
+  --badge-id-text: #1E3A8A;
+  --badge-formula-bg: #FEF3C7;
+  --badge-formula-text: #92400E;
+  --badge-success-bg: #DCFCE7;
+  --badge-success-text: #166534;
+  --badge-warn-bg: #FEF3C7;
+  --badge-warn-text: #92400E;
+  --badge-danger-bg: #FEE2E2;
+  --badge-danger-text: #991B1B;
+  --badge-neutral-bg: #E2E8F0;
+  --badge-neutral-text: #334155;
+
+  --danger: #DC2626;
+  --danger-hover: #B91C1C;
+  --success: #16A34A;
+
+  /* Elevación y radios */
+  --shadow-sm: 0 1px 2px rgba(12, 35, 64, 0.06);
+  --shadow-md: 0 6px 18px rgba(12, 35, 64, 0.12);
+  --shadow-lg: 0 14px 36px rgba(12, 35, 64, 0.22);
+  --sticky-shadow: -6px 0 12px -6px rgba(12, 35, 64, 0.14);
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+}
+
+[data-theme="light"] {
+  --header-bg: #FFFFFF;
+  --header-text: #0F172A;
+  --header-subtext: #64748B;
+  --header-btn-bg: #F1F5F9;
+  --header-btn-hover: #E2E8F0;
+
+  --bg-app: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-row-hover: #F1F5F9;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-text: #FFFFFF;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+
+  --info-bg: #EFF6FF;
+  --info-text: #1E40AF;
+  --info-border: #BFDBFE;
+
+  --sticky-shadow: -6px 0 12px -6px rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="dark"] {
+  --header-bg: linear-gradient(135deg, #102644 0%, #060D17 100%);
+  --header-text: #F8FAFC;
+  --header-subtext: #94A3B8;
+  --header-btn-bg: rgba(255, 255, 255, 0.08);
+  --header-btn-hover: rgba(255, 255, 255, 0.16);
+
+  --bg-app: #060D17;
+  --bg-surface: #0F1D2E;
+  --bg-subtle: #15273D;
+  --bg-row-hover: #19304B;
+  --border: #1F3858;
+  --border-strong: #2B4B73;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --accent: #F3AB10;
+  --accent-hover: #FBBF24;
+  --accent-text: #0C2340;
+  --accent-soft: rgba(243, 171, 16, 0.18);
+
+  --info-bg: #1E293B;
+  --info-text: #FDE68A;
+  --info-border: #334155;
+
+  --badge-id-bg: #1E3A8A;
+  --badge-id-text: #DBEAFE;
+  --badge-formula-bg: #451A03;
+  --badge-formula-text: #FDE68A;
+  --badge-success-bg: #14532D;
+  --badge-success-text: #BBF7D0;
+  --badge-warn-bg: #451A03;
+  --badge-warn-text: #FDE68A;
+  --badge-danger-bg: #7F1D1D;
+  --badge-danger-text: #FECACA;
+  --badge-neutral-bg: #1E293B;
+  --badge-neutral-text: #CBD5E1;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --sticky-shadow: -6px 0 12px -6px rgba(0, 0, 0, 0.5);
+}

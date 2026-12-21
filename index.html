@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="intef">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha 360° INTEF — Complemento Excel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <!-- Carga síncrona obligatoria de Office.js -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 1. Encabezado corporativo -->
+    <header class="app-header">
+      <div class="brand-group">
+        <img class="brand-logo" src="./assets/icon-32.png" alt="Logo INTEF">
+        <div class="brand-text">
+          <h1 class="brand-title">Ficha 360° Inteligencia Eficiente</h1>
+          <p class="brand-subtitle">Gestor inteligente de tablas Excel</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="themeToggleBtn" class="icon-btn" title="Cambiar tema visual" aria-label="Cambiar tema visual">
+          <span aria-hidden="true">🎨</span>
+          <span id="themeLabel" class="theme-label">INTEF</span>
+        </button>
+        <button type="button" id="refreshBtn" class="icon-btn" title="Refrescar tablas del libro" aria-label="Refrescar tablas del libro">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Banner informativo fuera de Excel (oculto por defecto) -->
+    <div id="previewBanner" class="preview-banner" role="status" hidden>
+      <span aria-hidden="true">ℹ️</span>
+      <div>
+        <strong>Modo vista previa (navegador):</strong> trabajando con datos de ejemplo de <code>01_Plantilla_Prueba.xlsx</code>. Abre este panel en Excel para editar tus tablas reales.
+      </div>
+    </div>
+
+    <!-- 3. Panel de control -->
+    <section class="control-panel" aria-label="Controles de tabla y búsqueda">
+      <div class="control-row">
+        <div class="table-select-wrap">
+          <select id="tableSelector" class="form-select" aria-label="Seleccionar tabla de Excel"></select>
+        </div>
+        <button type="button" id="newRecordBtn" class="btn btn-primary">+ Nuevo</button>
+      </div>
+      <div class="control-row">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="globalSearchInput" class="search-input" placeholder="Buscar en cualquier columna..." autocomplete="off" aria-label="Buscar registros">
+          <button type="button" id="clearSearchBtn" class="search-clear-btn" title="Limpiar búsqueda" aria-label="Limpiar búsqueda" hidden>✕</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Barra resumen + acciones de vista -->
+    <section class="summary-bar" aria-label="Resumen y herramientas de vista">
+      <div class="summary-meta">
+        <span id="recordCountLabel" class="record-count tabular">0 registros</span>
+        <span id="activeTableBadge" class="table-badge">—</span>
+      </div>
+      <div class="summary-actions">
+        <button type="button" id="saveViewBtn" class="btn btn-secondary" title="Guardar vista filtrada en una nueva hoja de Excel">💾 Guardar vista</button>
+        <button type="button" id="columnsPopoverBtn" class="btn btn-secondary" aria-expanded="false" aria-controls="columnsPopover">☰ Columnas</button>
+        <div id="columnsPopover" class="columns-popover" role="region" aria-label="Selector de columnas visibles" hidden>
+          <div class="popover-title">
+            <span>Columnas visibles</span>
+            <button type="button" id="resetColumnsBtn" class="popover-reset">Todas</button>
+          </div>
+          <div id="columnsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tabla rápida sticky y paginación ligera -->
+    <main class="table-section">
+      <div id="tableScroll" class="table-scroll">
+        <table class="data-table" id="dataTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-state-icon" aria-hidden="true">📋</div>
+          <div id="emptyStateTitle" class="empty-state-title">Sin registros para mostrar</div>
+          <p id="emptyStateDesc">Ajusta el filtro de búsqueda o crea un nuevo registro.</p>
+        </div>
+      </div>
+      <div id="paginationBar" class="pagination-bar" hidden>
+        <button type="button" id="loadMoreBtn" class="btn-load-more">Mostrar más</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Contenedor dinámico para modales (Ficha 360°, Formulario, Confirmación, Guardar Vista) -->
+  <div id="modalRoot"></div>
+
+  <!-- Contenedor de notificaciones toast -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+  <script>
+    if (window.location.protocol === 'file:') {
+      const banner = document.getElementById('previewBanner');
+      if (banner) {
+        banner.hidden = false;
+        banner.innerHTML = '<span aria-hidden="true">⚠️</span><div><strong>Abierto con <code>file://</code>:</strong> los navegadores bloquean módulos ES locales. Ejecuta <code>node dev-server.mjs</code> en la carpeta del kit y abre <strong>https://localhost:3000</strong> para ver las 5 tablas demostrativas.</div>';
+      }
+    }
+  </script>
+</body>
+</html>
